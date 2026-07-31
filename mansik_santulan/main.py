@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 model = joblib.load('Mental_Health_Model.pkl')
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
@@ -44,11 +45,6 @@ class PredictionResponse(BaseModel):
 
 
 
-@app.get('/')
-def greet():
-    return {'Welcome to Sheryians AI School Guys'}
-
-
 @app.post('/predict', response_model=PredictionResponse) #6.77777
 def predict(data: StudentData):
    
@@ -72,3 +68,5 @@ def predict(data: StudentData):
 
    prediction = model.predict(input_row)[0] #6.77
    return PredictionResponse(predicted_mental_health_score=round(float(prediction),2))
+
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
