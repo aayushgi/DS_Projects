@@ -1,0 +1,20 @@
+AI powerd attendence system 
+taking  attendenc with the help of biometric
+taking a group photo and it will mark the attendence 
+also including the voice trecognition for smart attendence 
+sign up 
+login 
+frontend 
+    html 
+    css
+dashboard 
+sql for database 
+authentication 
+deeplearning for face and voice recognition
+support vector classifire
+streamlit
+versal 
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+ML new project
